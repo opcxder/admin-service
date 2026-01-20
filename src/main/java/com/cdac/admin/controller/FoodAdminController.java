@@ -2,6 +2,7 @@ package com.cdac.admin.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -26,19 +27,22 @@ public class FoodAdminController {
 	 
 	 
 	 @GetMapping("/pending")
-	 public List<PendingFoodDto> getPendingFood(){
-		     return foodAdminService.getPendingFoods();
+	 public ResponseEntity<List<PendingFoodDto>> getPendingFood(){
+		     List<PendingFoodDto> pendingFoods = foodAdminService.getPendingFoods();
+		    return ResponseEntity.ok(pendingFoods); 
 	 }
 	 
 	 
 	 @PostMapping("/{id}/approve")
-	 public void approveFood( @PathVariable("id") Long foodId ) {
+	 public ResponseEntity<Void> approveFood( @PathVariable("id") Long foodId ) {
 		  foodAdminService.approveFood(foodId);
+		  return ResponseEntity.ok().build();
 	 }
 	 
 	 @PostMapping("/{id}/reject")
-	 public  void  rejectFood(@PathVariable("id") Long id , @RequestBody RejectFoodDto rejectFood  )  {
+	 public ResponseEntity<Void>  rejectFood(@PathVariable("id") Long id , @RequestBody RejectFoodDto rejectFood  )  {
 		 foodAdminService.rejectFood(id, rejectFood.getFoodReason());
+		  return ResponseEntity.ok().build();
 	 }
 	 
 	

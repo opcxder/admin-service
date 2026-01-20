@@ -1,5 +1,6 @@
 package com.cdac.admin.controller;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -17,8 +18,9 @@ public class DashboardController {
 		this.dashboardService = dashboardService;
 	}
 
-	@GetMapping
-	public DashboardStatsDto getDashboard() {
-		return dashboardService.getDashboardStats();
-	}
+	 @GetMapping
+	    public ResponseEntity<DashboardStatsDto> getDashboard() {
+	        DashboardStatsDto stats = dashboardService.getDashboardStats();
+	        return ResponseEntity.ok(stats);
+	    }
 }

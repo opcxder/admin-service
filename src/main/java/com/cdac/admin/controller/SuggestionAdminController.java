@@ -2,6 +2,7 @@ package com.cdac.admin.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,8 +21,9 @@ public class SuggestionAdminController {
      }
      
      @GetMapping
-     public List<SuggestionDto> getSuggestions(){
-    	 return suggestionAdminService.getSuggestions();
+     public  ResponseEntity< List<SuggestionDto>> getSuggestions(){
+    	 List<SuggestionDto> suggestions =  suggestionAdminService.getSuggestions();
+       return  ResponseEntity.ok(suggestions);
      }
 	
 }

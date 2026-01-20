@@ -2,6 +2,7 @@ package com.cdac.admin.controller;
 
 import java.util.List;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,18 +26,21 @@ public class UserAdminController {
 	 }
 	  
 	 @GetMapping("/pending")
-	 public List<PendingUserDto> getPendingUsers(){
-		return authAdminService.getPendingUsers();
+	 public  ResponseEntity<List<PendingUserDto>> getPendingUsers(){
+		List<PendingUserDto> pendingUsers =  authAdminService.getPendingUsers();
+		return ResponseEntity.ok(pendingUsers);
 	 }
 	 
 	 @PostMapping("/{id}/approve")
-	 public void approveUser(@PathVariable("id") Long id) {
+	 public ResponseEntity<Void> approveUser(@PathVariable("id") Long id) {
 		  authAdminService.approveUser(id);
+	   return ResponseEntity.ok().build();
 	 }
 	 
 	 
 	 @PostMapping("/{id}/reject")
-	 public void rejectUser(@PathVariable("id") Long id , @RequestBody RejectUserDto rejectUserRequest ){
+	 public ResponseEntity<Void> rejectUser(@PathVariable("id") Long id , @RequestBody RejectUserDto rejectUserRequest ){
 		 authAdminService.rejectUser(id,  rejectUserRequest.getReason());
+		 return ResponseEntity.ok().build();
 	 }
 }
