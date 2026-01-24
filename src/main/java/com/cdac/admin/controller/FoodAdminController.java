@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.cdac.admin.dto.PendingCategoryDto;
 import com.cdac.admin.dto.PendingFoodDto;
 import com.cdac.admin.dto.RejectFoodDto;
 import com.cdac.admin.service.FoodAdminService;
@@ -44,6 +45,19 @@ public class FoodAdminController {
 		 foodAdminService.rejectFood(id, rejectFood.getFoodReason());
 		  return ResponseEntity.ok().build();
 	 }
+	 
+	 
+	 @GetMapping("/categories/pending")
+	 public ResponseEntity<List<PendingCategoryDto>> getPendingCategories() {
+	     return ResponseEntity.ok(foodAdminService.getPendingCategories());
+	 }
+
+	 @PostMapping("/categories/{id}/approve")
+	 public ResponseEntity<Void> approveCategory(@PathVariable Long id) {
+	     foodAdminService.approveCategory(id);
+	     return ResponseEntity.ok().build();
+	 }
+
 	 
 	
 }

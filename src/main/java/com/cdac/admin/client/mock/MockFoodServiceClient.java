@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import com.cdac.admin.client.FoodServiceClient;
+import com.cdac.admin.dto.PendingCategoryDto;
 import com.cdac.admin.dto.PendingFoodDto;
 
 @Service
@@ -39,5 +40,21 @@ public class MockFoodServiceClient implements FoodServiceClient {
 		log.info("Mock: rejecting the food with id {} for {}" , foodId , reason);
 		
 	}
+	
+	@Override
+	public List<PendingCategoryDto> getPendingCategories() {
+	    log.info("Mock: fetching pending food categories");
+
+	    List<PendingCategoryDto> categories = new ArrayList<>();
+	    categories.add(new PendingCategoryDto(1L, "Biryani", "PENDING"));
+	    categories.add(new PendingCategoryDto(2L, "Snacks", "PENDING"));
+	    return categories;
+	}
+
+	@Override
+	public void approveCategory(Long categoryId) {
+	    log.info("Mock: approved category {}", categoryId);
+	}
+
 
 }

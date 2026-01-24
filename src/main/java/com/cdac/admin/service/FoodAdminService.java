@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.cdac.admin.client.FoodServiceClient;
+import com.cdac.admin.dto.PendingCategoryDto;
 import com.cdac.admin.dto.PendingFoodDto;
 
 
@@ -30,4 +31,16 @@ public class FoodAdminService {
 		public void rejectFood(Long foodId , String message) {
 			foodServiceClient.rejectFood(foodId, message);
 		}
+		
+		public List<PendingCategoryDto> getPendingCategories() {
+		    return foodServiceClient.getPendingCategories();
+		}
+
+		public void approveCategory(Long categoryId) {
+		    if (categoryId == null || categoryId <= 0) {
+		        throw new IllegalArgumentException("Invalid category id");
+		    }
+		    foodServiceClient.approveCategory(categoryId);
+		}
+
 }

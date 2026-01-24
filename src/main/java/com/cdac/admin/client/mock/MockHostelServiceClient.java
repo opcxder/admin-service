@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import com.cdac.admin.client.HostelServiceClient;
-
+import com.cdac.admin.dto.PendingCategoryDto;
 import com.cdac.admin.dto.PendingHostelDto;
 
 @Service
@@ -41,7 +41,25 @@ private static final Logger log = LoggerFactory.getLogger(MockHostelServiceClien
 		log.info("Mock: rejecting the hostel with id {} for {}" , hostelId , reason);
 		
 	}
+
+	@Override
+	public List<PendingCategoryDto> getPendingCategories() {
+		log.info("Mock: fetching pending hostel categories");
+		
+		List<PendingCategoryDto> pendingCategory =  new ArrayList<>();
+		pendingCategory.add(new PendingCategoryDto(1L ,"Dhanlaxmi" , "PENDING"));
+		pendingCategory.add(new PendingCategoryDto(2L ,"VEKATSH" , "PENDING"));
+		
+		return pendingCategory;
+	}
+
+	@Override
+	public void approveCategory(Long categoryId) {
+		log.info("Mock: approved category {}", categoryId);
+		
+	}
    
+	
 	 
 	
 }

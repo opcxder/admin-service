@@ -16,9 +16,14 @@ public class SuggestionAdminService {
 	    this.suggestionServiceClient = suggestionServiceClient;
 	}
 
-	public List<SuggestionDto> getSuggestions() {
-	    return suggestionServiceClient.getSuggestions();
+	public List<SuggestionDto> getSuggestions(int page, int size) {
+	    return suggestionServiceClient.getSuggestions(page, size);
 	}
+
+	public List<SuggestionDto> getSuggestionsByCategory(String category) {
+	    return suggestionServiceClient.getSuggestionsByCategory(category);
+	}
+
 
 
 }

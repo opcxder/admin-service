@@ -40,14 +40,25 @@ public class DashboardService {
 	        long pendingHostels =
 	                hostelServiceClient.getPendingHostel().size();
 
+	        long pendingFoodCategories =
+	                foodServiceClient.getPendingCategories().size();
+
+	        long pendingHostelCategories =
+	                hostelServiceClient.getPendingCategories().size();
+
 	        long totalSuggestions =
-	                suggestionServiceClient.getSuggestions().size();
+	                suggestionServiceClient
+	                    .getSuggestions(0, Integer.MAX_VALUE)
+	                    .size();
 
 	        return new DashboardStatsDto(
 	                pendingUsers,
 	                pendingFoods,
 	                pendingHostels,
+	                pendingFoodCategories,
+	                pendingHostelCategories,
 	                totalSuggestions
 	        );
 	    }
+
 }

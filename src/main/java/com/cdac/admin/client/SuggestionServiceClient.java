@@ -6,6 +6,9 @@ import com.cdac.admin.dto.SuggestionDto;
 
 public interface SuggestionServiceClient {
 
-	List<SuggestionDto> getSuggestions();
+	List<SuggestionDto> getSuggestions(int page, int size);
+	List<SuggestionDto> getSuggestionsByCategory(String category);
+
+	
 	
 }
